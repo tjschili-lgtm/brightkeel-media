@@ -16,8 +16,10 @@ def sh(cmd):
     subprocess.run(cmd, check=True)
 
 t0 = time.time()
+audio_only = not job.get("renderer")
 silent = os.path.join(out_dir, f"{name}_silent.mp4")
-sh([sys.executable, job["renderer"], silent])
+if not audio_only:
+    sh([sys.executable, job["renderer"], silent])
 report["render_seconds"] = round(time.time() - t0, 1)
 
 audio = os.path.join(job_dir, job.get("narration_file", "narration.mp3"))
@@ -40,6 +42,14 @@ if not os.path.exists(audio):
 else:
     report["narration_source"] = "job_file"
 
+if audio_only:
+    report["status"] = "ok_audio_only"
+    report["final"] = os.path.basename(audio)
+    report["chars"] = len(job.get("narration_text", ""))
+    report["model_id"] = job.get("model_id")
+    report["sha256"] = hashlib.sha256(open(audio, "rb").read()).hexdigest()
+    json.dump(report, open(os.path.join(out_dir, "report.json"), "w"), indent=2)
+    print(json.dumps(report, indent=2)); sys.exit(0)
 final = os.path.join(out_dir, f"{name}.mp4")
 sh(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", audio, "-map", "0:v", "-map", "1:a",
     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-af", "apad", "-shortest", final])

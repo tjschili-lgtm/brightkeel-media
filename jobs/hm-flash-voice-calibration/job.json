@@ -1,0 +1,7 @@
+{
+  "title": "Hidden Mechanics - Flash voice calibration (internal QA, audio-only)",
+  "voice_id": "09A6pRiVqoyvb0aGCjup",
+  "model_id": "eleven_flash_v2_5",
+  "narration_file": "narration.mp3",
+  "narration_text": "Two identical loads each have a mass of one hundred kilograms. In an ideal pulley system, two supporting rope segments reduce the required force from nine hundred eighty-one newtons to four hundred ninety point five newtons."
+}
