@@ -1,0 +1,8 @@
+{
+  "renderer": "renderers/make_pilot_v3.py",
+  "title": "Hidden Mechanics - Pulleys (pilot v3)",
+  "voice_id": "09A6pRiVqoyvb0aGCjup",
+  "model_id": "eleven_v4",
+  "narration_file": "narration.mp3",
+  "narration_text": "Can you lift 100 kilos with one hand? Pulleys say yes. A fixed pulley only changes direction. Pull down 1 meter, the load rises 1 meter. Hang the load from a moving pulley and the rope splits the weight: two segments, half the effort. But your hand travels twice as far. Add more pulleys: four supporting segments means one quarter of the effort, and four meters of rope per meter lifted. In an ideal frictionless system, input work equals output work. Pulleys trade distance for force."
+}
