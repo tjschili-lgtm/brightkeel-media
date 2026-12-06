@@ -1,0 +1,9 @@
+{
+  "title": "Hidden Mechanics - Gears: 3 turns vs 1 (silent preview)",
+  "renderer": "renderers/make_gears_v1.py",
+  "silent_only": true,
+  "voice_id": "09A6pRiVqoyvb0aGCjup",
+  "model_id": "eleven_flash_v2_5",
+  "narration_file": "narration.mp3",
+  "narration_text": "These two gears are turning together, but watch the marks on their rims. The small gear has twelve teeth. The large gear has thirty-six. Every tooth that passes the contact point must meet a tooth on the other gear. So when the small gear makes three complete turns, the large gear makes just one, in the opposite direction. Now imagine the small gear driving the large one. In an ideal system, the output turns at one third the speed but delivers three times the torque. That is not free energy: torque times angular speed stays the same. Real gears lose some power to friction. Change which gear drives, and the trade reverses. More speed, less torque. The same pair of gears, two very different jobs."
+}

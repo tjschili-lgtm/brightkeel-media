@@ -22,6 +22,17 @@ if not audio_only:
     sh([sys.executable, job["renderer"], silent])
 report["render_seconds"] = round(time.time() - t0, 1)
 
+if job.get("silent_only") and not audio_only:
+    # silent preview mode: no ElevenLabs call, no credits spent
+    report["status"] = "ok_silent_preview"
+    report["credits_used"] = 0
+    report["final"] = os.path.basename(silent)
+    report["bytes"] = os.path.getsize(silent)
+    report["sha256"] = hashlib.sha256(open(silent, "rb").read()).hexdigest()
+    report["total_seconds"] = round(time.time() - t0, 1)
+    json.dump(report, open(os.path.join(out_dir, "report.json"), "w"), indent=2)
+    print(json.dumps(report, indent=2)); sys.exit(0)
+
 audio = os.path.join(job_dir, job.get("narration_file", "narration.mp3"))
 if not os.path.exists(audio):
     key = os.environ.get("ELEVENLABS_API_KEY")
