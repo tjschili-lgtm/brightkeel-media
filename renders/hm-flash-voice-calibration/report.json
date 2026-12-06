@@ -1,0 +1,11 @@
+{
+  "job": "hm-flash-voice-calibration",
+  "title": "Hidden Mechanics - Flash voice calibration (internal QA, audio-only)",
+  "render_seconds": 0.0,
+  "narration_source": "elevenlabs_api",
+  "status": "ok_audio_only",
+  "final": "hm-flash-voice-calibration_narration.mp3",
+  "chars": 224,
+  "model_id": "eleven_flash_v2_5",
+  "sha256": "33ec501aad9d6630e1e90b88b9b1edd1d28107b93217a972c2c250911615ce55"
+}
