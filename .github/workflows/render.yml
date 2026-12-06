@@ -6,6 +6,8 @@ on:
         description: "Job folder under jobs/ (e.g. hidden-mechanics-pulleys-pilot-v2)"
         required: true
         default: "hidden-mechanics-pulleys-pilot-v2"
+permissions:
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -26,3 +28,15 @@ jobs:
           name: ${{ inputs.job }}
           path: out/
           retention-days: 30
+      - name: Save finished files to the renders branch
+        run: |
+          git config user.name "render-bot"
+          git config user.email "render-bot@users.noreply.github.com"
+          mkdir -p /tmp/keep && cp out/* /tmp/keep/
+          git fetch origin renders || true
+          if git show-ref --verify --quiet refs/remotes/origin/renders; then git checkout -B renders origin/renders; else git checkout --orphan renders; git rm -rf . -q || true; fi
+          mkdir -p "renders/${{ inputs.job }}"
+          cp /tmp/keep/* "renders/${{ inputs.job }}/"
+          git add renders
+          git commit -m "Render ${{ inputs.job }} (run ${{ github.run_id }})" || true
+          git push origin renders
