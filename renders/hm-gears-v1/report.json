@@ -1,14 +1,11 @@
 {
   "job": "hm-gears-v1",
   "title": "Hidden Mechanics - Gears: 3 turns vs 1",
-  "render_seconds": 120.0,
-  "credits_used": 141,
-  "chars": 703,
-  "model_id": "eleven_flash_v2_5",
-  "narration_source": "elevenlabs_api",
+  "render_seconds": 178.8,
+  "narration_source": "job_file",
   "status": "ok",
   "final": "hm-gears-v1.mp4",
-  "bytes": 11148757,
-  "sha256": "554473c40c874c46364558477c4786360dfbe6e4d30865befdf963778adb92a3",
-  "total_seconds": 121.9
+  "bytes": 11315166,
+  "sha256": "c163cd97fb07781a02e4ddfb171111bec7a0a807c364e1a4c80eee408cc73868",
+  "total_seconds": 179.8
 }
