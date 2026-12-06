@@ -54,7 +54,7 @@ CHARS_PER_SEC = 19.5     # observed Flash calibration: 224 chars / 11.47 s
 SENT_GAP = 0.28
 
 def build_times():
-    tp = os.environ.get("GEARS_TIMINGS")
+    tp = os.environ.get("GEARS_TIMINGS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jobs", "hm-gears-v1", "timings.json")
     if tp and os.path.exists(tp):
         return [tuple(x) for x in json.load(open(tp))]
     t, out, prev = 0.0, [], None

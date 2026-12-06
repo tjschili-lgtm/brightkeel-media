@@ -1,7 +1,6 @@
 {
-  "title": "Hidden Mechanics - Gears: 3 turns vs 1 (silent preview)",
+  "title": "Hidden Mechanics - Gears: 3 turns vs 1",
   "renderer": "renderers/make_gears_v1.py",
-  "silent_only": true,
   "voice_id": "09A6pRiVqoyvb0aGCjup",
   "model_id": "eleven_flash_v2_5",
   "narration_file": "narration.mp3",
