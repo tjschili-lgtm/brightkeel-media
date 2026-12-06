@@ -38,6 +38,11 @@ if not os.path.exists(audio):
     audio = os.path.join(out_dir, f"{name}_narration.mp3")
     with urllib.request.urlopen(req, timeout=120) as r, open(audio, "wb") as f:
         f.write(r.read())
+        cost = r.headers.get("character-cost")
+        if cost is not None:
+            report["credits_used"] = int(cost)
+        report["chars"] = len(job["narration_text"])
+        report["model_id"] = job.get("model_id")
     report["narration_source"] = "elevenlabs_api"
 else:
     report["narration_source"] = "job_file"
