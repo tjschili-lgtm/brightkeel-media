@@ -1,0 +1,11 @@
+{
+  "job": "hidden-mechanics-pulleys-pilot-v2",
+  "title": "Hidden Mechanics - Pulleys (pilot v2)",
+  "render_seconds": 164.8,
+  "narration_source": "elevenlabs_api",
+  "status": "ok",
+  "final": "hidden-mechanics-pulleys-pilot-v2.mp4",
+  "bytes": 1641185,
+  "sha256": "81db788e4ebe31d7ef4bba6c38396037d8b4b493659c31018b98a34e6badfcf9",
+  "total_seconds": 171.5
+}
