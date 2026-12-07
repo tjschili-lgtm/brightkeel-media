@@ -1,0 +1,6 @@
+{
+  "title": "Brightkeel Trade Tools - Margin Guard demo (silent, test-case figures)",
+  "renderer": "renderers/make_margin_guard_demo.py",
+  "silent_only": true,
+  "narration_text": "[silent development preview; no TTS call]"
+}
