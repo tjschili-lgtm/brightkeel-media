@@ -35,4 +35,40 @@ class T(unittest.TestCase):
             open(os.path.join(d, "a.mp3"), "ab").write(b"x")
             self.assertEqual(subprocess.run([sys.executable, "-I", "qa_verify.py", d], capture_output=True).returncode, 1)
         finally: shutil.rmtree(d)
+    def _render(self, d, vf, dur, vol=1.0):
+        subprocess.run(["ffmpeg","-loglevel","error","-y","-f","lavfi","-i",f"color=c=black:s=1080x1920:d={dur}:r=30",
+                        "-f","lavfi","-i",f"sine=f=440:d={dur}","-af",f"volume={vol}","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac",
+                        os.path.join(d,"v.mp4")],check=True)
+        h = __import__("hashlib").sha256(open(os.path.join(d,"v.mp4"),"rb").read()).hexdigest()
+        json.dump({"job":"t","final":"v.mp4","sha256":h}, open(os.path.join(d,"report.json"),"w"))
+    def _qa(self, d, *a):
+        r = subprocess.run([sys.executable,"-I","qa_verify.py",d,*a],capture_output=True,text=True)
+        return r.returncode, json.loads(r.stdout)
+    def test_studio_gate(self):
+        d = tempfile.mkdtemp()
+        try:
+            self._render(d, None, 8, 0.3)      # tone at -10 dBFS-ish: loud vs -14 target but test tolerance
+            rc, out = self._qa(d, "--studio", "--lufs", "-14", "--lufs-tol", "30")
+            self.assertEqual(rc, 0, out)
+            self.assertIn("lufs", out)
+            rc, out = self._qa(d, "--studio", "--lufs", "-40", "--lufs-tol", "1")   # wrong loudness fails
+            self.assertEqual(rc, 1); self.assertTrue(any("loudness" in e for e in out["errors"]))
+            rc, out = self._qa(d, "--studio", "--lufs", "-14", "--lufs-tol", "30", "--max-dur", "5")  # too long
+            self.assertEqual(rc, 1); self.assertTrue(any("over" in e for e in out["errors"]))
+            rc, out = self._qa(d, "--studio", "--lufs", "-14", "--lufs-tol", "30", "--min-dur", "20")  # too short
+            self.assertEqual(rc, 1)
+        finally: shutil.rmtree(d)
+    def test_safe_zone_and_unchecked(self):
+        d = tempfile.mkdtemp()
+        try:
+            self._render(d, None, 8, 0.3)
+            ok = {"scenes":[{"start":0,"end":4,"captionBox":{"x":100,"y":900,"w":800,"h":200}},{"start":4,"end":8}]}
+            bad = {"scenes":[{"start":0,"end":4,"captionBox":{"x":100,"y":1700,"w":800,"h":150}}]}
+            json.dump(ok, open(os.path.join(d,"ok.json"),"w")); json.dump(bad, open(os.path.join(d,"bad.json"),"w"))
+            base = ["--studio","--lufs","-14","--lufs-tol","30"]
+            rc, out = self._qa(d, *base, "--spec", os.path.join(d,"ok.json"))
+            self.assertEqual(rc, 0, out); self.assertEqual(out["safe_zone_unchecked_scenes"], 1)
+            rc, out = self._qa(d, *base, "--spec", os.path.join(d,"bad.json"))
+            self.assertEqual(rc, 1); self.assertTrue(any("safe zone" in e for e in out["errors"]))
+        finally: shutil.rmtree(d)
 if __name__ == "__main__": unittest.main()
