@@ -1,0 +1,57 @@
+{
+  "riverview": {
+    "name": "Riverview Coffee Roasters",
+    "voice": "Ted, first person: natural, calm, warm. Plain words, no hype.",
+    "colors": {
+      "espresso": "#281C12",
+      "cocoa": "#463222",
+      "kraft": "#C8A275",
+      "kraft_dark": "#B68F66",
+      "label_cream": "#D9C7B2",
+      "cream": "#F5ECDC",
+      "holiday_red": "#D8323C"
+    },
+    "fonts": {
+      "display": "Lora Italic (taglines, headlines)",
+      "ui": "DM Sans (captions, buttons, prices) - Bold 700 / Regular 400",
+      "site_heading": "GFS Didot (website only; do not use in social)"
+    },
+    "logo": {
+      "video": "logo_corner.png, top-right, x=W-w-34 y=150, 82% white, hidden on end card",
+      "canva": "same corner placement; dark version on light backgrounds"
+    },
+    "video_grade": "warm: eq contrast 1.05, gamma_r 1.015, gamma_b 0.985, light unsharp, soft vignette, fine grain",
+    "music": "warm acoustic / soft jazz instrumental, ducked under voice, -14 LUFS",
+    "captions": "DM Sans Bold, cream on 60% espresso pill, lower third, max 2 lines",
+    "end_card": "kraft background, real label, Lora Italic line, espresso pill CTA, url + price in DM Sans",
+    "photo_rule": "real photos only as references for AI renders; real label/bag shown on end card"
+  },
+  "hidden_mechanics": {
+    "name": "Hidden Mechanics",
+    "voice": "curious, clear explainer; short sentences; one idea per beat",
+    "colors": {
+      "night": "#0B1220",
+      "steel": "#13203A",
+      "signal_cyan": "#5CC8FF",
+      "signal_green": "#3DDC97",
+      "paper": "#F2F6FF",
+      "muted": "#93A4C3"
+    },
+    "fonts": {
+      "display": "Poppins Bold",
+      "ui": "Poppins Regular / Medium",
+      "data": "JetBrains Mono (labels, numbers)"
+    },
+    "logo": "HM mark top-right, same placement rules as Riverview",
+    "video_grade": "cool clean: neutral contrast, slight teal shadows, no grain",
+    "music": "minimal electronic / pulse, ducked under voice, -14 LUFS",
+    "captions": "Poppins Bold, paper on night pill, cyan keyword highlight"
+  },
+  "shared_rules": [
+    "No audio/video/text item reused within 100 posts (usage_ledger.json)",
+    "Process shown in real order",
+    "Brand mark in every post",
+    "Reviews: exact excerpts, first name + last initial, meaning unchanged; Google and website only (no Yelp copying)",
+    "Nothing published without Ted's approval"
+  ]
+}
