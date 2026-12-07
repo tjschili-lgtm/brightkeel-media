@@ -1,0 +1,36 @@
+name: fetch-media
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: "Manifest name under studio/fetch (without .txt); lines: <filename> <url>"
+        required: true
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          case "${{ inputs.manifest }}" in (*[!A-Za-z0-9_-]*|"") echo bad; exit 1;; esac
+          mkdir -p /tmp/dl
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            case "$name" in (*[!A-Za-z0-9._-]*) echo "bad name $name"; exit 1;; esac
+            curl -fsSL --retry 3 -o "/tmp/dl/$name" "$url"
+            ls -la "/tmp/dl/$name"
+          done < "studio/fetch/${{ inputs.manifest }}.txt"
+      - name: Save to media branch
+        run: |
+          git config user.name "render-bot"
+          git config user.email "render-bot@users.noreply.github.com"
+          git fetch origin media || true
+          if git show-ref --verify --quiet refs/remotes/origin/media; then git checkout -B media origin/media; else git checkout --orphan media; git rm -rf . -q || true; fi
+          mkdir -p "media/${{ inputs.manifest }}"
+          cp /tmp/dl/* "media/${{ inputs.manifest }}/"
+          git add media
+          git commit -m "Fetch ${{ inputs.manifest }} (run ${{ github.run_id }})" || true
+          git push origin media
