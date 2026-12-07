@@ -95,5 +95,18 @@
  ],
  "rules": [
   "2026-12-07: every bag must match Ted's real bag/label (current-year label); any person = real Ted photo or Ted from behind; never generic bags or wrong person"
+ ],
+ "notes": [
+  {
+   "id": "RV13v2",
+   "date": "2026-12-07",
+   "final_gen": "1oML6z8Hh8UMuO5d0zgh",
+   "changes": "real 2026 label pinned on office bag (static R4 fjYYXimj460rJ3n4phsx), eleven_v4 VO VVX0pPekwIJzQJZZ78rD, testimonial top",
+   "retired": [
+    "VzaxOgTN0hGGawOGNmqA",
+    "QIGNkP12kmPESz5pHJIM"
+   ],
+   "rule": "every bag shows real current-year label wording"
+  }
  ]
 }
