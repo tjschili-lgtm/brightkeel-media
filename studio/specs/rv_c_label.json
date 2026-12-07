@@ -1,0 +1,97 @@
+{
+ "brand": "riverview",
+ "durationSec": 12,
+ "music": "music/sleigh3.mp3",
+ "scenes": [
+  {
+   "start": 0,
+   "end": 6,
+   "layout": "photo",
+   "image": "photos/label.jpg",
+   "fit": "cover",
+   "headline": "All the best coffees of the season",
+   "sub": "blended together in perfect harmony"
+  },
+  {
+   "start": 6,
+   "end": 12,
+   "layout": "quote",
+   "headline": "Each bag is like a little present.",
+   "by": "Edmundo O."
+  }
+ ],
+ "words": [
+  {
+   "t": 0.3,
+   "text": "My"
+  },
+  {
+   "t": 0.96,
+   "text": "best"
+  },
+  {
+   "t": 1.62,
+   "text": "coffees"
+  },
+  {
+   "t": 2.28,
+   "text": "of"
+  },
+  {
+   "t": 2.94,
+   "text": "the"
+  },
+  {
+   "t": 3.59,
+   "text": "year"
+  },
+  {
+   "t": 4.25,
+   "text": "each"
+  },
+  {
+   "t": 4.91,
+   "text": "roasted"
+  },
+  {
+   "t": 5.57,
+   "text": "separately"
+  },
+  {
+   "t": 6.23,
+   "text": "by"
+  },
+  {
+   "t": 6.89,
+   "text": "hand"
+  },
+  {
+   "t": 7.55,
+   "text": "then"
+  },
+  {
+   "t": 8.21,
+   "text": "blended"
+  },
+  {
+   "t": 8.86,
+   "text": "into"
+  },
+  {
+   "t": 9.52,
+   "text": "one"
+  },
+  {
+   "t": 10.18,
+   "text": "Holiday"
+  },
+  {
+   "t": 10.84,
+   "text": "Blend"
+  }
+ ],
+ "cta": "Order by Sunday, Dec 13",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30
+}

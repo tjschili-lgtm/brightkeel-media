@@ -1,0 +1,135 @@
+{
+ "brand": "riverview",
+ "durationSec": 14,
+ "music": "music/jazz2.mp3",
+ "scenes": [
+  {
+   "start": 0,
+   "end": 3,
+   "headline": "The more you grab,",
+   "sub": "the less each bag costs"
+  },
+  {
+   "start": 3,
+   "end": 6,
+   "layout": "price",
+   "headline": "$25",
+   "sub": "1 bag"
+  },
+  {
+   "start": 6,
+   "end": 9,
+   "layout": "price",
+   "headline": "$23",
+   "sub": "3 or more, each"
+  },
+  {
+   "start": 9,
+   "end": 12,
+   "layout": "price",
+   "headline": "$22",
+   "sub": "6 or more, each"
+  },
+  {
+   "start": 12,
+   "end": 14,
+   "layout": "price",
+   "headline": "$20",
+   "sub": "12 or more, each"
+  }
+ ],
+ "words": [
+  {
+   "t": 0.4,
+   "text": "Holiday"
+  },
+  {
+   "t": 1.0,
+   "text": "Blend"
+  },
+  {
+   "t": 1.59,
+   "text": "twelve"
+  },
+  {
+   "t": 2.19,
+   "text": "ounce"
+  },
+  {
+   "t": 2.78,
+   "text": "bags"
+  },
+  {
+   "t": 3.38,
+   "text": "one"
+  },
+  {
+   "t": 3.97,
+   "text": "twenty"
+  },
+  {
+   "t": 4.57,
+   "text": "five"
+  },
+  {
+   "t": 5.16,
+   "text": "three"
+  },
+  {
+   "t": 5.76,
+   "text": "or"
+  },
+  {
+   "t": 6.35,
+   "text": "more"
+  },
+  {
+   "t": 6.95,
+   "text": "twenty"
+  },
+  {
+   "t": 7.55,
+   "text": "three"
+  },
+  {
+   "t": 8.14,
+   "text": "six"
+  },
+  {
+   "t": 8.74,
+   "text": "or"
+  },
+  {
+   "t": 9.33,
+   "text": "more"
+  },
+  {
+   "t": 9.93,
+   "text": "twenty"
+  },
+  {
+   "t": 10.52,
+   "text": "two"
+  },
+  {
+   "t": 11.12,
+   "text": "twelve"
+  },
+  {
+   "t": 11.71,
+   "text": "or"
+  },
+  {
+   "t": 12.31,
+   "text": "more"
+  },
+  {
+   "t": 12.9,
+   "text": "twenty"
+  }
+ ],
+ "cta": "Free delivery Santa Cruz to Los Altos",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30
+}

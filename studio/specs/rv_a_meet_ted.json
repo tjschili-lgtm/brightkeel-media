@@ -1,0 +1,112 @@
+{
+ "brand": "riverview",
+ "durationSec": 15,
+ "music": "music/acoustic1.mp3",
+ "scenes": [
+  {
+   "start": 0,
+   "end": 5,
+   "layout": "photo",
+   "image": "photos/ted.jpg",
+   "fit": "contain",
+   "headline": "Hi, I'm Ted.",
+   "sub": "Roasting by hand in Capitola for 12 years"
+  },
+  {
+   "start": 5,
+   "end": 10,
+   "layout": "quote",
+   "headline": "Ted is truly a master of his craft.",
+   "by": "Jago M. \u00b7 5.0 stars on Google"
+  },
+  {
+   "start": 10,
+   "end": 15,
+   "layout": "price",
+   "headline": "Holiday Blend",
+   "sub": "From $25 a bag\nOrders close Dec 13"
+  }
+ ],
+ "words": [
+  {
+   "t": 0.3,
+   "text": "Hi"
+  },
+  {
+   "t": 1.02,
+   "text": "I'm"
+  },
+  {
+   "t": 1.74,
+   "text": "Ted"
+  },
+  {
+   "t": 2.46,
+   "text": "I"
+  },
+  {
+   "t": 3.18,
+   "text": "roast"
+  },
+  {
+   "t": 3.91,
+   "text": "every"
+  },
+  {
+   "t": 4.63,
+   "text": "batch"
+  },
+  {
+   "t": 5.35,
+   "text": "by"
+  },
+  {
+   "t": 6.07,
+   "text": "hand"
+  },
+  {
+   "t": 6.79,
+   "text": "and"
+  },
+  {
+   "t": 7.51,
+   "text": "deliver"
+  },
+  {
+   "t": 8.23,
+   "text": "it"
+  },
+  {
+   "t": 8.95,
+   "text": "myself"
+  },
+  {
+   "t": 9.67,
+   "text": "Holiday"
+  },
+  {
+   "t": 10.39,
+   "text": "Blend"
+  },
+  {
+   "t": 11.12,
+   "text": "orders"
+  },
+  {
+   "t": 11.84,
+   "text": "close"
+  },
+  {
+   "t": 12.56,
+   "text": "December"
+  },
+  {
+   "t": 13.28,
+   "text": "thirteenth"
+  }
+ ],
+ "cta": "riverviewcoffeeroasters.com",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30
+}
