@@ -1,0 +1,9 @@
+{
+  "title": "Hidden Mechanics - LF01 pulleys: 1, 2, 4, 6 strands (silent development preview)",
+  "renderer": "renderers/make_pulleys_lf01.py",
+  "silent_only": true,
+  "voice_id": "09A6pRiVqoyvb0aGCjup",
+  "model_id": "eleven_flash_v2_5",
+  "narration_text": "[silent development preview; no TTS call]",
+  "narration_file": "narration.mp3"
+}

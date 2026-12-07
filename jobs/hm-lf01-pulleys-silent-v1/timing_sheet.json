@@ -1,0 +1,74 @@
+{
+  "duration_s": 360.0,
+  "fps": 20,
+  "size": [
+    1080,
+    1920
+  ],
+  "mass_kg": 100.0,
+  "g": 9.81,
+  "weight_N": 981.0,
+  "scenes": [
+    {
+      "name": "hook",
+      "start_s": 0,
+      "end_s": 20
+    },
+    {
+      "name": "fixed",
+      "start_s": 20,
+      "end_s": 70
+    },
+    {
+      "name": "moving",
+      "start_s": 70,
+      "end_s": 135
+    },
+    {
+      "name": "tackle4",
+      "start_s": 135,
+      "end_s": 200
+    },
+    {
+      "name": "compare",
+      "start_s": 200,
+      "end_s": 260
+    },
+    {
+      "name": "friction",
+      "start_s": 260,
+      "end_s": 320
+    },
+    {
+      "name": "six",
+      "start_s": 320,
+      "end_s": 360
+    }
+  ],
+  "table": [
+    {
+      "N": 1,
+      "effort_N": 981.0,
+      "rope_per_1m_lift_m": 1,
+      "work_J": 981.0
+    },
+    {
+      "N": 2,
+      "effort_N": 490.5,
+      "rope_per_1m_lift_m": 2,
+      "work_J": 981.0
+    },
+    {
+      "N": 4,
+      "effort_N": 245.25,
+      "rope_per_1m_lift_m": 4,
+      "work_J": 981.0
+    },
+    {
+      "N": 6,
+      "effort_N": 163.5,
+      "rope_per_1m_lift_m": 6,
+      "work_J": 981.0
+    }
+  ]
+}

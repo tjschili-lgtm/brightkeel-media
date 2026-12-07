@@ -1,0 +1,30 @@
+PASS force N=1 981.0 N
+PASS rope pulled N=1 for 1 m lift 1.0 m
+PASS work N=1 981.0 J
+PASS support strands counted N=1 1
+PASS rope continuity/length constant N=1 spread 0.00e+00 px
+PASS rope path continuous N=1 max gap 0.00e+00 px
+PASS force N=2 490.5 N
+PASS rope pulled N=2 for 1 m lift 2.0 m
+PASS work N=2 981.0 J
+PASS support strands counted N=2 2
+PASS rope continuity/length constant N=2 spread 0.00e+00 px
+PASS rope path continuous N=2 max gap 0.00e+00 px
+PASS alternating anchors N=2 
+PASS force N=4 245.25 N
+PASS rope pulled N=4 for 1 m lift 4.0 m
+PASS work N=4 981.0 J
+PASS support strands counted N=4 4
+PASS rope continuity/length constant N=4 spread 0.00e+00 px
+PASS rope path continuous N=4 max gap 0.00e+00 px
+PASS alternating anchors N=4 
+PASS force N=6 163.5 N
+PASS rope pulled N=6 for 1 m lift 6.0 m
+PASS work N=6 981.0 J
+PASS support strands counted N=6 6
+PASS rope continuity/length constant N=6 spread 0.00e+00 px
+PASS rope path continuous N=6 max gap 0.00e+00 px
+PASS alternating anchors N=6 
+PASS handle never leaves canvas N=6 1380.0
+PASS scene tiling 
+ALL PASS
