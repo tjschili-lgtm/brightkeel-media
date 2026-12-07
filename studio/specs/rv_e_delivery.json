@@ -1,0 +1,31 @@
+{
+ "brand": "riverview",
+ "durationSec": 13,
+ "music": "music/pulse4.mp3",
+ "scenes": [
+  {
+   "start": 0,
+   "end": 4,
+   "headline": "Fresh roasted,",
+   "sub": "delivered by the roaster"
+  },
+  {
+   "start": 4,
+   "end": 8,
+   "layout": "price",
+   "headline": "Free",
+   "sub": "Santa Cruz to Los Altos"
+  },
+  {
+   "start": 8,
+   "end": 13,
+   "headline": "Holiday Blend",
+   "sub": "Orders close Sunday, Dec 13"
+  }
+ ],
+ "cta": "riverviewcoffeeroasters.com/quick-order/holiday-blend",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "words": []
+}

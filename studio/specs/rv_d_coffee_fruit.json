@@ -1,0 +1,27 @@
+{
+ "brand": "riverview",
+ "durationSec": 12,
+ "music": "music/acoustic1.mp3",
+ "scenes": [
+  {
+   "start": 0,
+   "end": 7,
+   "layout": "photo",
+   "image": "photos/shelf.jpg",
+   "fit": "cover",
+   "headline": "Spotted on a shelf",
+   "sub": "Riverview Dried Coffee Fruit"
+  },
+  {
+   "start": 7,
+   "end": 12,
+   "headline": "Steep it like tea",
+   "sub": "1/4 cup in 6 oz hot water\nfor 5+ minutes"
+  }
+ ],
+ "cta": "riverviewcoffeeroasters.com",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "words": []
+}
