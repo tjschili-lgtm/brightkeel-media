@@ -1,0 +1,14 @@
+{
+  "rule": "No audio or video asset may appear in more than one post within any 100 consecutive posts. Check every new edit against this ledger before render; append on publish.",
+  "posts": [
+    {"post": "RV11 Top 1% (v3)", "status": "awaiting Ted approval",
+     "video": ["veo:CsBx3tDyOxrmvsBV6z0R cherries-branch","veo:MlabucJVlVPMu6vxXo9E farm-picking","veo:Hoed0Tr20JL1D4SCRaYY wet-mill","veo:5qv2TLE3flZ3xVaba3oF depulper","veo:4XcqpxWNk6u7CjpRHNGV green-palm","veo:95AyxlMre6jjF9cba6Ae port","veo:eHhuGJ4Wz9J43YmF5eTd sack-EV","veo:PsLhrU2y8XqHrz84XR5P roaster-drum","veo:9Bo8lpq5d5kLjs0zf4Dk cooling-tray","veo:jeaXlNjqYRkrDx2JgKH4 scoop-bag","veo:8fpuanR0LFmhXUGqltbr doorstep-handoff"],
+     "audio": ["ksco:top_1_percent","ksco:family_farms(part)","ksco:no_rows_no_spraying(part)","ksco:big_companies_cant","ksco:decline_rapidly","ksco:tagline","music:WJ2dR7AOL2gftMJcBioY 58s warm journey"],
+     "brand": ["end card v7","logo corner bug"]},
+    {"post": "RV12 Freshness (v2)", "status": "awaiting Ted approval",
+     "video": ["veo:J8Gkv7OXYNVYIihRa6JT counter-days","veo:yKigFzkqMjX90QIVvf3G supermarket","veo:LqerD9biKXETVze6UzQZ fresh-beans","veo:zxinnfZadf8wFyWz00Vs doorstep-morning","veo:f8AwaT3ANjDmYmSBwOXW grind-aroma","veo:rqbKmrsfRAOmLQKW3dJg bloom"],
+     "audio": ["ksco:stale_2_3_weeks","ksco:supermarket_or_cafe","ksco:challenge_first_week","music:fTxy2mOpx1fJolX8vyDe 32s warm"],
+     "brand": ["end card v9","logo corner bug"]}
+  ],
+  "retired": ["V3/V7/V9 photo-slideshow cuts", "RV11 v1/v2 (stills / out-of-order)"]
+}
