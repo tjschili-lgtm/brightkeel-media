@@ -1,0 +1,52 @@
+test_aggregate_empty (test_margin_guard.Aggregate.test_aggregate_empty) ... ok
+test_aggregate_zero_revenue_undefined (test_margin_guard.Aggregate.test_aggregate_zero_revenue_undefined) ... ok
+test_revenue_weighted_not_mean (test_margin_guard.Aggregate.test_revenue_weighted_not_mean) ... ok
+test_sample_matches_expected (test_margin_guard.CLI.test_sample_matches_expected) ... rows analysed: 4 | aggregate margin: 27.63% | excluded 2 | rejected 2 | quarantined 2
+ok
+test_cost_formula (test_margin_guard.Core.test_cost_formula) ... ok
+test_loss_negative_margin (test_margin_guard.Core.test_loss_negative_margin) ... ok
+test_margin_30 (test_margin_guard.Core.test_margin_30) ... ok
+test_pending_and_future_excluded (test_margin_guard.Core.test_pending_and_future_excluded) ... ok
+test_status_normalised (test_margin_guard.Core.test_status_normalised) ... ok
+test_target_price (test_margin_guard.Core.test_target_price) ... ok
+test_zero_revenue (test_margin_guard.Core.test_zero_revenue) ... ok
+test_case_normalised (test_margin_guard.Currency.test_case_normalised) ... ok
+test_currency_required (test_margin_guard.Currency.test_currency_required) ... ok
+test_mismatch_rejected_not_inferred (test_margin_guard.Currency.test_mismatch_rejected_not_inferred) ... ok
+test_missing_currency_rejected (test_margin_guard.Currency.test_missing_currency_rejected) ... ok
+test_bad_timestamp_rejected (test_margin_guard.Cutoff.test_bad_timestamp_rejected) ... ok
+test_inclusive_equality (test_margin_guard.Cutoff.test_inclusive_equality) ... ok
+test_naive_as_of_rejected (test_margin_guard.Cutoff.test_naive_as_of_rejected) ... ok
+test_naive_row_timestamp_rejected (test_margin_guard.Cutoff.test_naive_row_timestamp_rejected) ... ok
+test_offset_aware_compare (test_margin_guard.Cutoff.test_offset_aware_compare) ... ok
+test_one_second_after_excluded (test_margin_guard.Cutoff.test_one_second_after_excluded) ... ok
+test_duplicate_across_jobs (test_margin_guard.Duplicates.test_duplicate_across_jobs) ... ok
+test_duplicate_quarantines_both (test_margin_guard.Duplicates.test_duplicate_quarantines_both) ... ok
+test_whitespace_case_collision (test_margin_guard.Duplicates.test_whitespace_case_collision) ... ok
+test_escape_cell (test_margin_guard.Injection.test_escape_cell) ... ok
+test_every_exported_cell_safe (test_margin_guard.Injection.test_every_exported_cell_safe) ... ok
+test_exception_report_escaped (test_margin_guard.Injection.test_exception_report_escaped) ... ok
+test_results_export_fields (test_margin_guard.Injection.test_results_export_fields) ... ok
+test_deterministic (test_margin_guard.Repeatable.test_deterministic) ... ok
+test_half_up_line (test_margin_guard.Rounding.test_half_up_line) ... ok
+test_margin_rounded_only_at_output (test_margin_guard.Rounding.test_margin_rounded_only_at_output) ... ok
+test_total_is_sum_of_rounded_lines (test_margin_guard.Rounding.test_total_is_sum_of_rounded_lines) ... ok
+test_empty_file (test_margin_guard.Structure.test_empty_file) ... ok
+test_extra_column (test_margin_guard.Structure.test_extra_column) ... ok
+test_long_row_rejected (test_margin_guard.Structure.test_long_row_rejected) ... ok
+test_missing_column (test_margin_guard.Structure.test_missing_column) ... ok
+test_quoted_commas_and_utf8 (test_margin_guard.Structure.test_quoted_commas_and_utf8) ... ok
+test_short_row_rejected (test_margin_guard.Structure.test_short_row_rejected) ... ok
+test_wrong_order (test_margin_guard.Structure.test_wrong_order) ... ok
+test_empty_numeric_rejected (test_margin_guard.Validation.test_empty_numeric_rejected) ... ok
+test_huge_bounded (test_margin_guard.Validation.test_huge_bounded) ... ok
+test_missing_change_id (test_margin_guard.Validation.test_missing_change_id) ... ok
+test_negative_rejected (test_margin_guard.Validation.test_negative_rejected) ... ok
+test_non_numeric_rejected (test_margin_guard.Validation.test_non_numeric_rejected) ... ok
+test_nonfinite_rejected (test_margin_guard.Validation.test_nonfinite_rejected) ... ok
+test_target_bounds (test_margin_guard.Validation.test_target_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.004s
+
+OK

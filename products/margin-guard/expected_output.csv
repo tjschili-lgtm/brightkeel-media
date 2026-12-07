@@ -1,0 +1,5 @@
+change_id,job_id,currency,price,labor,cost,margin_pct,status,loss,target_price
+CO-001,JOB-100,USD,1000.00,0.00,700.00,30.00,below target,0.00,1166.67
+CO-002,JOB-100,USD,2500.00,1100.00,1850.00,26.00,below target,0.00,3083.33
+CO-003,JOB-101,USD,0.00,0.00,100.00,,undefined (zero revenue),100.00,166.67
+'=CO-009,JOB-104,USD,300.00,0.00,100.00,66.67,ok,0.00,166.67

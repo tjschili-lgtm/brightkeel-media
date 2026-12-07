@@ -1,0 +1,7 @@
+outcome,line,change_id,job_id,reason
+quarantined,9,CO-008,JOB-103,duplicate change_id (after trim/case normalisation)
+quarantined,10,co-008,JOB-103,duplicate change_id (after trim/case normalisation)
+rejected,7,CO-006,JOB-102,currency EUR does not match batch currency USD
+rejected,8,CO-007,JOB-103,labor_hours negative
+excluded,5,CO-004,JOB-101,not approved
+excluded,6,CO-005,JOB-102,approved after cutoff
