@@ -14,6 +14,9 @@ def make(out, line1, line2, line3):
     f3=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/ofl/dmsans/DMSans[opsz,wght].ttf',30)
     def c(t,f,yy,fill=ink):
         w=d.textlength(t,font=f); d.text(((W-w)/2,yy),t,font=f,fill=fill)
+    sz=56
+    while d.textlength(line1,font=f1)>880:
+        sz-=2; f1=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf',sz)
     c(line1,f1,1040); d.line([(W/2-60,1150),(W/2+60,1150)],fill=(120,85,55),width=2)
     c(line2,f2,1190); c(line3,f3,1260,(80,58,40))
     o.save(out)
