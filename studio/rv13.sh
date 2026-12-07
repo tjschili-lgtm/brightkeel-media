@@ -14,14 +14,11 @@ ffmpeg -nostdin -v error -y -loop 1 -t 5.5 -i "$ENDCARD" -vf "fps=$FPS,scale=w='
 python3 - "$TMP" "$MUSIC" "$VO" "$LOGO" "$OUT/out.mp4" <<'PY'
 import sys,subprocess
 tmp,music,voice,logo,out=sys.argv[1:6]
-durs=[6,6,6,6,5.5]; F=0.4; n=5
+durs=[6,6,6,6,5.5]; n=5
 inp=[]
 for k in range(n): inp+=['-i',f'{tmp}/s{k}.mp4']
-vf=[];pv='0:v';t=durs[0]
-for k in range(1,n):
-    vf.append(f'[{pv}][{k}:v]xfade=transition=fade:duration={F}:offset={t-F:.3f}[v{k}]'); pv=f'v{k}'; t+=durs[k]-F
-LE=t-durs[-1]+F
-fc=';'.join(vf)
+t=sum(durs); LE=t-durs[-1]
+fc=''.join(f'[{k}:v]' for k in range(n))+f'concat=n={n}:v=1:a=0[cv]'; pv='cv'
 fc+=(f';[{n+2}:v]format=rgba[lg];[{pv}][lg]overlay=x=W-w-34:y=150:enable=\'lt(t,{LE:.3f})\',fade=t=in:st=0:d=0.4,fade=t=out:st={t-0.5:.3f}:d=0.5[vo]'
      f';[{n+1}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=700|700,apad,atrim=0:{t:.3f},asplit=2[vx][sc]'
      f';[{n}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=0:{t:.3f},afade=t=in:d=0.6,afade=t=out:st={t-2.2:.3f}:d=2.2,volume=0.5[m0]'
