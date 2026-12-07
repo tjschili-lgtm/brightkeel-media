@@ -1,0 +1,11 @@
+{
+  "job": "hm-mg-demo-v1",
+  "title": "Brightkeel Trade Tools - Margin Guard demo (silent, test-case figures)",
+  "render_seconds": 18.3,
+  "status": "ok_silent_preview",
+  "credits_used": 0,
+  "final": "hm-mg-demo-v1_silent.mp4",
+  "bytes": 1807709,
+  "sha256": "7551a5246a83250942082f2a381a509e6cd32a3c41c9fe1cf29d6fca186b7d3b",
+  "total_seconds": 18.3
+}
