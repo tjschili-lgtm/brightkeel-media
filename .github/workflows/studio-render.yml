@@ -1,0 +1,58 @@
+name: studio-render
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Spec name under studio/specs (without .json), e.g. rv_c_label"
+        required: true
+        default: "rv_c_label"
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install system deps
+        working-directory: .
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || true
+      - run: npm ci
+      - name: Validate spec name
+        run: |
+          case "${{ inputs.spec }}" in (*[!A-Za-z0-9_-]*|"") echo "bad spec name"; exit 1;; esac
+          test -f "specs/${{ inputs.spec }}.json"
+      - name: Render
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts Short "out/${{ inputs.spec }}.mp4" --props="specs/${{ inputs.spec }}.json" --codec=h264
+      - name: Verify
+        run: |
+          ffprobe -v error -show_entries stream=codec_name,width,height -of csv=p=0 "out/${{ inputs.spec }}.mp4"
+          sha256sum "out/${{ inputs.spec }}.mp4" | tee "out/${{ inputs.spec }}.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.spec }}
+          path: studio/out/
+          retention-days: 30
+      - name: Save to renders branch
+        working-directory: .
+        run: |
+          git config user.name "render-bot"
+          git config user.email "render-bot@users.noreply.github.com"
+          mkdir -p /tmp/keep && cp studio/out/* /tmp/keep/
+          git fetch origin renders || true
+          if git show-ref --verify --quiet refs/remotes/origin/renders; then git checkout -B renders origin/renders; else git checkout --orphan renders; git rm -rf . -q || true; fi
+          mkdir -p "renders/studio/${{ inputs.spec }}"
+          cp /tmp/keep/* "renders/studio/${{ inputs.spec }}/"
+          git add renders
+          git commit -m "Studio render ${{ inputs.spec }} (run ${{ github.run_id }})" || true
+          git push origin renders
