@@ -1,0 +1,11 @@
+{
+  "job": "hm-lf01-pulleys-silent-v1",
+  "title": "Hidden Mechanics - LF01 pulleys: 1, 2, 4, 6 strands (silent development preview)",
+  "render_seconds": 595.2,
+  "status": "ok_silent_preview",
+  "credits_used": 0,
+  "final": "hm-lf01-pulleys-silent-v1_silent.mp4",
+  "bytes": 5605736,
+  "sha256": "0dae7e0f9173e91196ab49bb70742a9840d549ea5f17d05fa0342c6f37176202",
+  "total_seconds": 595.2
+}
