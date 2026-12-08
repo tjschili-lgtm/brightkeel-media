@@ -121,6 +121,15 @@
    "final_gen": "P26e9kgdI7yK8ATZteU8",
    "changes": "office shot rebuilt: real bag (holiday_bag_front.jpg + 2026 label) rendered into scene, no pasted label graphics; bag region held from approved still because video model garbles small text; review card moved beside bag",
    "rule": "never paste label graphics; if video model garbles label text, hold the static bag from the approved still"
+  },
+  {
+   "id": "BAG2026",
+   "date": "2026-12-07",
+   "rule": "CANONICAL BAG (Ted photo Dec 7 2026): flat-bottom kraft stand-up pouch, 12 oz (340g), front zipper + 'PULL TAB TO OPEN', round one-way valve; front: square cream 'Riverview [3 outlined waves] Coffee Roasters' label ABOVE 'Holiday Blend' label (grey ornament/bell, tagline); back: 'Craft Roasted Naturally Grown Specialty Coffee / Ingredients: Coffee / Net Wt 12 oz (340g)'. All earlier fold-top paper bags are WRONG and retired.",
+   "files": [
+    "studio/assets/riverview/real/holiday_bag_2026_front_REAL.jpg",
+    "studio/assets/riverview/real/holiday_bag_2026_back_REAL.jpg"
+   ]
   }
  ]
 }
