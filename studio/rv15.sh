@@ -12,7 +12,7 @@ inp=[]
 for k in range(n): inp+=['-i',f'{tmp}/s{k}.mp4']
 t=sum(durs)
 fc=''.join(f'[{k}:v]' for k in range(n))+f'concat=n={n}:v=1:a=0[cv]'
-fc+=(f';[{n+2}:v]format=rgba[lg];[cv][lg]overlay=x=W-w-34:y=150:enable=\'lt(t,24.2)\',fade=t=in:st=0:d=0.4,fade=t=out:st={t-0.6:.3f}:d=0.6[vo]'
+fc+=(f';[{n+2}:v]format=rgba[lg];[cv][lg]overlay=x=W-w-34:y=150:enable=\'lt(t,24.2)\',fade=t=out:st={t-0.6:.3f}:d=0.6[vo]'
      f';[{n+1}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=start=0.12:end=8.85,asetpts=PTS-STARTPTS,afade=t=out:st=8.55:d=0.18,adelay=1200|1200[a1]'
      f';[{n+3}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=start=8.85,asetpts=PTS-STARTPTS,adelay=15300|15300[a2]'
      f';[a1][a2]amix=inputs=2:normalize=0,apad,atrim=0:{t:.3f},asplit=2[vx][sc]'
