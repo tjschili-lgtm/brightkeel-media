@@ -96,7 +96,8 @@
  "rules": [
   "2026-12-07: every bag must match Ted's real bag/label (current-year label); any person = real Ted photo or Ted from behind; never generic bags or wrong person",
   "2026-12-07 BAG photo v2 (Ted, 6:25pm) is now the canonical bag: holiday_bag_2026_front_REAL_v2.jpg, cutout node Ozs5EbsGqhibnW013NTH. Keep its true pale-cream color; no heavy warm grade.",
-  "2026-12-07 6:48pm TED DECISION: do NOT paste/superimpose the bag photo. Render the bag into each scene with an image model using the real bag photo (v2) as reference, copying the label text exactly; then QA label crops at full res before animating. Supersedes the 'never let AI redraw the label' rule."
+  "2026-12-07 6:48pm TED DECISION: do NOT paste/superimpose the bag photo. Render the bag into each scene with an image model using the real bag photo (v2) as reference, copying the label text exactly; then QA label crops at full res before animating. Supersedes the 'never let AI redraw the label' rule.",
+  "2026-12-07 credit pace: 465k left until Jan 8 = ~15k/day. Dec 7 used ~44k (RV14+RV15), so next new video Dec 10. Sandbox edit: never asplit a VO into two atrim branches (deadlocks); feed the file twice; always pass -t on final output."
  ],
  "notes": [
   {
@@ -189,6 +190,23 @@
    "credits": 22657,
    "budget_rule": "~16k credits/day max for Riverview video until Jan 8 reset (Pro 605,824/mo)",
    "method": "rendered bag (gemini-3-pro-image ref) + veo locked camera"
+  },
+  {
+   "id": "RV15",
+   "date": "2026-12-07",
+   "title": "Origin film: small farms to your door",
+   "final_gen": "5VnuGjGw1qMjjNsVDesP",
+   "node": "f5Zdp7f1tlC5TPYHD1Ex",
+   "status": "awaiting Ted review; timeless, plan to post Dec 15+",
+   "credits": 18983,
+   "refs": [
+    "origin__03_java",
+    "origin__11_villatoro",
+    "origin__12_timor",
+    "instagram_real__roaststir",
+    "bag v2"
+   ],
+   "music": "LsVSgA3gurhPWdugrQKz (RV15 only)"
   }
  ]
 }
