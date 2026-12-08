@@ -19,7 +19,7 @@ inp=[]
 for k in range(n): inp+=['-i',f'{tmp}/s{k}.mp4']
 t=sum(durs); LE=t-durs[-1]
 fc=''.join(f'[{k}:v]' for k in range(n))+f'concat=n={n}:v=1:a=0[cv]'; pv='cv'
-fc+=(f';[{n+2}:v]format=rgba[lg];[{pv}][lg]overlay=x=W-w-34:y=150:enable=\'lt(t,{LE:.3f})\',fade=t=in:st=0:d=0.4,fade=t=out:st={t-0.5:.3f}:d=0.5[vo]'
+fc+=(f';[{n+2}:v]format=rgba[lg];[{pv}][lg]overlay=x=W-w-34:y=150:enable=\'lt(t,18)\',fade=t=in:st=0:d=0.4,fade=t=out:st={t-0.5:.3f}:d=0.5[vo]'
      f';[{n+1}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=700|700,apad,atrim=0:{t:.3f},asplit=2[vx][sc]'
      f';[{n}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=0:{t:.3f},afade=t=in:d=0.6,afade=t=out:st={t-2.2:.3f}:d=2.2,volume=0.5[m0]'
      f';[m0][sc]sidechaincompress=threshold=0.02:ratio=8:attack=25:release=450:makeup=1[m]'
