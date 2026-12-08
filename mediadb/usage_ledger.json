@@ -114,6 +114,13 @@
    "final_gen": "wsHzp0HNYQ5RmAYuWyO1",
    "changes": "clean cuts; delivery shot re-rendered with Ted's real hoodie waves (red/tan/blue, big on back, embroidered) from ted_hoodie.jpg",
    "rule": "Ted's delivery hoodie: navy, red-tan-blue embroidered waves big on back (also left chest)"
+  },
+  {
+   "id": "RV13v7",
+   "date": "2026-12-07",
+   "final_gen": "P26e9kgdI7yK8ATZteU8",
+   "changes": "office shot rebuilt: real bag (holiday_bag_front.jpg + 2026 label) rendered into scene, no pasted label graphics; bag region held from approved still because video model garbles small text; review card moved beside bag",
+   "rule": "never paste label graphics; if video model garbles label text, hold the static bag from the approved still"
   }
  ]
 }

@@ -7,8 +7,10 @@ seg () { # src out dur
 seg "$R1" "$TMP/s0.mp4" 6
 seg "$R2" "$TMP/s1.mp4" 6
 seg "$R3" "$TMP/s2.mp4" 6
-# office shot: real label artwork pinned over the bag (static camera), then grade, then testimonial card
-ffmpeg -nostdin -v error -y -i "$R4" -loop 1 -t 6 -i "$LBL" -loop 1 -t 6 -i "$OVT" -filter_complex "[0:v]scale=$W:$H:force_original_aspect_ratio=increase:flags=lanczos,crop=$W:$H,fps=$FPS,setsar=1[b];[1:v]format=rgba[l];[b][l]overlay=0:0:shortest=1,$GRADE[g];[2:v]format=rgba,fade=t=in:st=0.9:d=0.5:alpha=1[o];[g][o]overlay=0:0:shortest=1,settb=1/15360,format=yuv420p" -t 6 -an -c:v libx264 -preset ultrafast -crf 14 "$TMP/s3.mp4"
+# office shot: camera is locked and the bag never moves, so the bag area is taken from the approved still
+# (correct label wording); only the pour comes from the moving footage. Then grade + review card.
+ffmpeg -nostdin -v error -y -i "$STILL" -vf "scale=1080:-2:flags=lanczos,crop=1080:1920,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*clip(min(min(X-50,640-X),min(Y-330,1610-Y))/28,0,1)'" -frames:v 1 "$TMP/bagmask.png"
+ffmpeg -nostdin -v error -y -i "$R4" -loop 1 -t 6 -i "$TMP/bagmask.png" -loop 1 -t 6 -i "$OVT" -filter_complex "[0:v]scale=$W:$H:force_original_aspect_ratio=increase:flags=lanczos,crop=$W:$H,fps=$FPS,setsar=1[v];[1:v]format=rgba[m];[v][m]overlay=0:0:shortest=1,$GRADE[g];[2:v]format=rgba,fade=t=in:st=0.9:d=0.5:alpha=1[o];[g][o]overlay=0:0:shortest=1,settb=1/15360,format=yuv420p" -t 6 -an -c:v libx264 -preset ultrafast -crf 14 "$TMP/s3.mp4"
 # end card: gentle 3% push over 5.5s
 ffmpeg -nostdin -v error -y -loop 1 -t 5.5 -i "$ENDCARD" -vf "fps=$FPS,scale=w='trunc(1080*(1+0.04*t/5.5)/2)*2':h=-2:eval=frame:flags=bicubic,crop=$W:$H,setsar=1,settb=1/15360,format=yuv420p" -an -c:v libx264 -preset ultrafast -crf 14 "$TMP/s4.mp4"
 python3 - "$TMP" "$MUSIC" "$VO" "$LOGO" "$OUT/out.mp4" <<'PY'
