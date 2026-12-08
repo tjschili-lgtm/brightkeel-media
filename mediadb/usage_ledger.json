@@ -167,5 +167,25 @@
    ],
    "rule": "Canva may redraw bag labels when referenced: QA every bag label vs real photo before scheduling"
   }
+ ],
+ "videos": [
+  {
+   "id": "RV14",
+   "date": "2026-12-07",
+   "status": "awaiting Ted review",
+   "final_gen": "ehHQ4zThybq1dRulSLr1",
+   "node": "WG3Uo5DXCJ99qPXOA15Y",
+   "clips": [
+    "CP9gHWAc33r2Ajlc8e4u tree",
+    "JiipNznPAIOpUZG1WwZw pourover",
+    "Fb6QvtvmduNsYx1lJDgw giftwrap",
+    "wQx9PU3MPJ4PjcdYghwW window"
+   ],
+   "vo": "kg1fkJovyjZzjwaz7CKX",
+   "music": "aiAPnCCIL7hYWKqfp4sK (new, RV14 only)",
+   "review": "T27 Carolyn A.",
+   "credits": 10465,
+   "budget_rule": "~16k credits/day max for Riverview video until Jan 8 reset (Pro 605,824/mo)"
+  }
  ]
 }
