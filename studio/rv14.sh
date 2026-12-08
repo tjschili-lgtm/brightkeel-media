@@ -2,12 +2,12 @@ set -euo pipefail
 W=1080; H=1920; FPS=30
 GRADE="eq=contrast=1.04:saturation=1.0:gamma_r=1.012:gamma_b=0.988,unsharp=5:5:0.45:3:3:0,vignette=PI/5.5:eval=init,noise=alls=2:allf=t"
 D=5
-ffmpeg -nostdin -v error -y -i "$BAG" -vf "format=rgba,crop=iw*0.775:ih*0.895:iw*0.068:ih*0.040" "$TMP/bagc.png"
+ffmpeg -nostdin -v error -y -i "$BAG" -vf "format=rgba,crop=iw*0.97:ih*0.985:iw*0.015:ih*0.008" "$TMP/bagc.png"
 baglayer () { # out BH BX BASE warm(0/1)
   local out=$1 BH=$2 BX=$3 BASE=$4 WARM=$5
-  local CB="colorbalance=rs=0.06:gs=0.015:bs=-0.07:rm=0.04:bm=-0.05:rh=0.02:bh=-0.03"
-  [ "$WARM" = 0 ] && CB="colorbalance=rs=0.02:bs=-0.02"
-  ffmpeg -nostdin -v error -y -i "$TMP/bagc.png" -vf "scale=-2:$BH:flags=lanczos,eq=brightness=0.05:contrast=1.05:saturation=1.12:gamma=1.03,$CB,unsharp=5:5:0.5" "$TMP/bag_$out.png"
+  local G="eq=brightness=-0.015:contrast=1.03:saturation=1.05:gamma=0.98,colorbalance=rs=0.03:bs=-0.03:rm=0.02:bm=-0.02"
+  [ "$WARM" = 0 ] && G="eq=brightness=0.0:contrast=1.03:saturation=1.0"
+  ffmpeg -nostdin -v error -y -i "$TMP/bagc.png" -vf "scale=-2:$BH:flags=lanczos,$G,unsharp=5:5:0.5" "$TMP/bag_$out.png"
   local BW; BW=$(ffprobe -v error -select_streams v -show_entries stream=width -of csv=p=0 "$TMP/bag_$out.png")
   local BY=$((BASE-BH))
   ffmpeg -nostdin -v error -y -f lavfi -i "color=c=black@0:s=1080x1920,format=rgba" -i "$TMP/bag_$out.png" -filter_complex "\
