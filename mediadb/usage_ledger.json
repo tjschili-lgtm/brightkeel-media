@@ -131,5 +131,41 @@
     "studio/assets/riverview/real/holiday_bag_2026_back_REAL.jpg"
    ]
   }
+ ],
+ "canva_log": [
+  {
+   "date": "2026-12-07",
+   "canva_posts": [
+    {
+     "design": "DAHdGff5lRQ",
+     "post": 458704140,
+     "slot": "IG 2026-12-11 17:00",
+     "use": "2 days left price card, real bag"
+    },
+    {
+     "design": "DAHdGZlcGFI",
+     "post": 458704400,
+     "slot": "IG 2026-12-12 17:30",
+     "use": "T16 Matt J. quote"
+    },
+    {
+     "design": "DAHdGcsk51E",
+     "post": 458704159,
+     "slot": "IG 2026-12-14 12:00",
+     "use": "Roasting week, real bag"
+    },
+    {
+     "design": "DAHdGWg2_s4",
+     "post": 458705439,
+     "slot": "IG 2026-12-16 17:00",
+     "use": "T10 Ed O. quote"
+    }
+   ],
+   "rejected": [
+    "DAHdGQHardY (Canva redrew bag label)",
+    "DAHdGcQxRWA/DAHdGVO4Z-A (broken render)"
+   ],
+   "rule": "Canva may redraw bag labels when referenced: QA every bag label vs real photo before scheduling"
+  }
  ]
 }
