@@ -7,10 +7,21 @@ seg () { # src out dur
 seg "$R1" "$TMP/s0.mp4" 6
 seg "$R2" "$TMP/s1.mp4" 6
 seg "$R3" "$TMP/s2.mp4" 6
-# office shot: camera is locked and the bag never moves, so the bag area is taken from the approved still
-# (correct label wording); only the pour comes from the moving footage. Then grade + review card.
-ffmpeg -nostdin -v error -y -i "$STILL" -vf "scale=1080:-2:flags=lanczos,crop=1080:1920,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*clip(min(min(X-50,640-X),min(Y-330,1610-Y))/28,0,1)'" -frames:v 1 "$TMP/bagmask.png"
-ffmpeg -nostdin -v error -y -i "$R4" -loop 1 -t 6 -i "$TMP/bagmask.png" -loop 1 -t 6 -i "$OVT" -filter_complex "[0:v]scale=$W:$H:force_original_aspect_ratio=increase:flags=lanczos,crop=$W:$H,fps=$FPS,setsar=1[v];[1:v]format=rgba[m];[v][m]overlay=0:0:shortest=1,$GRADE[g];[2:v]format=rgba,fade=t=in:st=0.9:d=0.5:alpha=1[o];[g][o]overlay=0:0:shortest=1,settb=1/15360,format=yuv420p" -t 6 -an -c:v libx264 -preset ultrafast -crf 14 "$TMP/s3.mp4"
+# Builds $TMP/baglayer.png (1080x1920, transparent) = Ted's REAL bag photo cutout + soft contact shadow.
+BH=${BH:-860}; BX=${BX:-45}; BASE=${BASE:-1548}
+ffmpeg -nostdin -v error -y -i "$BAG" -vf "format=rgba,crop=iw*0.775:ih*0.895:iw*0.068:ih*0.040,scale=-2:$BH:flags=lanczos,eq=brightness=0.06:contrast=1.05:saturation=1.15:gamma=1.03,colorbalance=rs=0.06:gs=0.015:bs=-0.07:rm=0.04:gm=0.0:bm=-0.05:rh=0.02:bh=-0.03,unsharp=5:5:0.5" "$TMP/bag.png"
+BW=$(ffprobe -v error -select_streams v -show_entries stream=width -of csv=p=0 "$TMP/bag.png")
+BY=$((BASE-BH))
+ffmpeg -nostdin -v error -y -f lavfi -i "color=c=black@0:s=1080x1920,format=rgba" -i "$TMP/bag.png" -filter_complex "\
+[1:v]split=3[b][s1][s2];\
+[s1]geq=r=0:g=0:b=0:a='alpha(X,Y)*0.6',scale=iw*1.02:ih*0.06,pad=iw+160:ih+160:80:80:color=black@0,gblur=sigma=9[c];\
+[s2]geq=r=0:g=0:b=0:a='alpha(X,Y)*0.18',scale=iw*1.15:ih*0.16,pad=iw+240:ih+240:120:120:color=black@0,gblur=sigma=28[d];\
+[0:v][d]overlay=x=$((BX-BW*7/100-120+25)):y=$((BASE-BH*9/100-120))[t1];\
+[t1][c]overlay=x=$((BX-BW/100-80)):y=$((BASE-BH*4/100-80))[t2];\
+[t2][b]overlay=x=$BX:y=$BY,format=rgba" -frames:v 1 "$TMP/baglayer.png"
+# office shot: the pour footage has an empty counter on the left; Ted's REAL bag photo is placed there (static, locked camera),
+# then grade + review card.
+ffmpeg -nostdin -v error -y -i "$R4" -loop 1 -t 6 -i "$TMP/baglayer.png" -loop 1 -t 6 -i "$OVT" -filter_complex "[0:v]scale=$W:$H:force_original_aspect_ratio=increase:flags=lanczos,crop=$W:$H,fps=$FPS,setsar=1[v];[1:v]format=rgba[m];[v][m]overlay=0:0:shortest=1,$GRADE[g];[2:v]format=rgba,fade=t=in:st=0.9:d=0.5:alpha=1[o];[g][o]overlay=0:0:shortest=1,settb=1/15360,format=yuv420p" -t 6 -an -c:v libx264 -preset ultrafast -crf 14 "$TMP/s3.mp4"
 # end card: gentle 3% push over 5.5s
 ffmpeg -nostdin -v error -y -loop 1 -t 5.5 -i "$ENDCARD" -vf "fps=$FPS,scale=w='trunc(1080*(1+0.04*t/5.5)/2)*2':h=-2:eval=frame:flags=bicubic,crop=$W:$H,setsar=1,settb=1/15360,format=yuv420p" -an -c:v libx264 -preset ultrafast -crf 14 "$TMP/s4.mp4"
 python3 - "$TMP" "$MUSIC" "$VO" "$LOGO" "$OUT/out.mp4" <<'PY'
