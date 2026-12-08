@@ -1,5 +1,5 @@
 set -euo pipefail
-W=1080; H=1920; FPS=30
+W=1080; H=1920; FPS=24
 GRADE="eq=contrast=1.04:saturation=1.0:gamma_r=1.012:gamma_b=0.988,unsharp=5:5:0.45:3:3:0,vignette=PI/5.5:eval=init,noise=alls=2:allf=t"
 D=5
 seg () { # src out [layer]
@@ -27,8 +27,8 @@ fc+=(f';[{n+2}:v]format=rgba[lg];[cv][lg]overlay=x=W-w-34:y=150:enable=\'lt(t,20
      f';[{n+1}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=start=0.28,asetpts=PTS-STARTPTS,adelay=600|600,apad,atrim=0:{t:.3f},asplit=2[vx][sc]'
      f';[{n}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=0:{t:.3f},afade=t=in:d=0.6,afade=t=out:st={t-2.2:.3f}:d=2.2,volume=0.5[m0]'
      f';[m0][sc]sidechaincompress=threshold=0.02:ratio=8:attack=25:release=450:makeup=1[m]'
-     f';[vx][m]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[ao]')
-r=subprocess.run(['ffmpeg','-nostdin','-v','error','-y']+inp+['-i',music,'-i',voice,'-i',logo,'-filter_complex',fc,'-map','[vo]','-map','[ao]','-c:v','libx264','-preset','faster','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','256k',out],capture_output=True,text=True)
+     f';[vx][m]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=0.8:level=false[ao]')
+r=subprocess.run(['ffmpeg','-nostdin','-v','error','-y']+inp+['-i',music,'-i',voice,'-i',logo,'-filter_complex',fc,'-map','[vo]','-map','[ao]','-c:v','libx264','-preset','faster','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','256k','-t',f'{t:.3f}',out],capture_output=True,text=True)
 if r.returncode: sys.stderr.write('FFERR '+r.stderr[-2000:]); sys.exit(1)
 print('total',t)
 PY

@@ -97,7 +97,11 @@
   "2026-12-07: every bag must match Ted's real bag/label (current-year label); any person = real Ted photo or Ted from behind; never generic bags or wrong person",
   "2026-12-07 BAG photo v2 (Ted, 6:25pm) is now the canonical bag: holiday_bag_2026_front_REAL_v2.jpg, cutout node Ozs5EbsGqhibnW013NTH. Keep its true pale-cream color; no heavy warm grade.",
   "2026-12-07 6:48pm TED DECISION: do NOT paste/superimpose the bag photo. Render the bag into each scene with an image model using the real bag photo (v2) as reference, copying the label text exactly; then QA label crops at full res before animating. Supersedes the 'never let AI redraw the label' rule.",
-  "2026-12-07 credit pace: 465k left until Jan 8 = ~15k/day. Dec 7 used ~44k (RV14+RV15), so next new video Dec 10. Sandbox edit: never asplit a VO into two atrim branches (deadlocks); feed the file twice; always pass -t on final output."
+  "2026-12-07 credit pace: 465k left until Jan 8 = ~15k/day. Dec 7 used ~44k (RV14+RV15), so next new video Dec 10. Sandbox edit: never asplit a VO into two atrim branches (deadlocks); feed the file twice; always pass -t on final output.",
+  "Edit at 24fps (AI clips are 24fps; 30fps repeats every 5th frame).",
+  "Never fade the whole video in from black; first frame must be picture.",
+  "Every still hold needs slow motion (push-in) - no frozen end cards.",
+  "Audio: loudnorm -14 then alimiter 0.8; QA every render (loudness, silence, freeze, black, motion per frame)."
  ],
  "notes": [
   {
