@@ -34,6 +34,11 @@ jobs:
         run: |
           mkdir -p out
           npx remotion render src/index.ts Short "out/${{ inputs.spec }}.mp4" --props="specs/${{ inputs.spec }}.json" --codec=h264
+      - name: Loudness master (-14 LUFS, TP -1.5)
+        run: |
+          f="out/${{ inputs.spec }}.mp4"
+          ffmpeg -nostdin -v error -y -i "$f" -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k "out/norm.mp4"
+          mv out/norm.mp4 "$f"
       - name: Verify
         run: |
           ffprobe -v error -show_entries stream=codec_name,width,height -of csv=p=0 "out/${{ inputs.spec }}.mp4"
