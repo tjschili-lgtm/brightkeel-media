@@ -95,7 +95,8 @@
  ],
  "rules": [
   "2026-12-07: every bag must match Ted's real bag/label (current-year label); any person = real Ted photo or Ted from behind; never generic bags or wrong person",
-  "2026-12-07 BAG photo v2 (Ted, 6:25pm) is now the canonical bag: holiday_bag_2026_front_REAL_v2.jpg, cutout node Ozs5EbsGqhibnW013NTH. Keep its true pale-cream color; no heavy warm grade."
+  "2026-12-07 BAG photo v2 (Ted, 6:25pm) is now the canonical bag: holiday_bag_2026_front_REAL_v2.jpg, cutout node Ozs5EbsGqhibnW013NTH. Keep its true pale-cream color; no heavy warm grade.",
+  "2026-12-07 6:48pm TED DECISION: do NOT paste/superimpose the bag photo. Render the bag into each scene with an image model using the real bag photo (v2) as reference, copying the label text exactly; then QA label crops at full res before animating. Supersedes the 'never let AI redraw the label' rule."
  ],
  "notes": [
   {
@@ -174,7 +175,7 @@
    "id": "RV14",
    "date": "2026-12-07",
    "status": "awaiting Ted review",
-   "final_gen": "GGrSrUIBNxIzfoJxwgps",
+   "final_gen": "Wjr17ZWwrXlgBkwlkf3j",
    "node": "WG3Uo5DXCJ99qPXOA15Y",
    "clips": [
     "CP9gHWAc33r2Ajlc8e4u tree",
@@ -185,8 +186,9 @@
    "vo": "kg1fkJovyjZzjwaz7CKX",
    "music": "aiAPnCCIL7hYWKqfp4sK (new, RV14 only)",
    "review": "T27 Carolyn A.",
-   "credits": 10495,
-   "budget_rule": "~16k credits/day max for Riverview video until Jan 8 reset (Pro 605,824/mo)"
+   "credits": 22657,
+   "budget_rule": "~16k credits/day max for Riverview video until Jan 8 reset (Pro 605,824/mo)",
+   "method": "rendered bag (gemini-3-pro-image ref) + veo locked camera"
   }
  ]
 }
